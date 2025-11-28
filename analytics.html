@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System - Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-logo">UMS</h1>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">🏠</span>
+                <span class="sidebar-text">Home</span>
+            </a>
+            <a href="population.html" class="sidebar-link">
+                <span class="sidebar-icon">👥</span>
+                <span class="sidebar-text">Population</span>
+            </a>
+            <a href="analytics.html" class="sidebar-link active">
+                <span class="sidebar-icon">📊</span>
+                <span class="sidebar-text">Analytics</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="page-header">User Management System</h1>
+        </header>
+
+        <main class="container">
+        <h2 class="page-title">In-Depth Analytics</h2>
+        
+        <div class="analytics-grid">
+            <div class="analytics-card full-width">
+                <h3>Demographic Overview</h3>
+                <div class="demographic-stats">
+                    <div class="demo-stat">
+                        <span class="demo-label">Total Registered Users:</span>
+                        <span class="demo-value" id="analytic-total">0</span>
+                    </div>
+                    <div class="demo-stat">
+                        <span class="demo-label">Age Range:</span>
+                        <span class="demo-value" id="age-range">0 - 0 years</span>
+                    </div>
+                    <div class="demo-stat">
+                        <span class="demo-label">Median Age:</span>
+                        <span class="demo-value" id="median-age">0 years</span>
+                    </div>
+                    <div class="demo-stat">
+                        <span class="demo-label">Most Common Birth Month:</span>
+                        <span class="demo-value" id="common-month">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Population by Sitio</h3>
+                <div id="sitioBreakdown" class="breakdown-chart"></div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Population by Block</h3>
+                <div id="blockBreakdown" class="breakdown-chart"></div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Age Groups Distribution</h3>
+                <div id="ageGroups" class="breakdown-chart"></div>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Municipality Distribution</h3>
+                <div id="municipalityBreakdown" class="breakdown-chart"></div>
+            </div>
+
+            <div class="analytics-card full-width">
+                <h3>Barangay Statistics</h3>
+                <div id="barangayStats" class="table-container"></div>
+            </div>
+
+            <div class="analytics-card full-width">
+                <h3>Birth Month Distribution</h3>
+                <div id="birthMonthChart" class="horizontal-bar-chart"></div>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="analytics.js"></script>
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const menuToggle = document.getElementById('menuToggle');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('collapsed');
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+
+        sidebarToggle.addEventListener('click', toggleSidebar);
+        menuToggle.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>

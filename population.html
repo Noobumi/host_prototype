@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management System - Population</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-logo">UMS</h1>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">🏠</span>
+                <span class="sidebar-text">Home</span>
+            </a>
+            <a href="population.html" class="sidebar-link active">
+                <span class="sidebar-icon">👥</span>
+                <span class="sidebar-text">Population</span>
+            </a>
+            <a href="analytics.html" class="sidebar-link">
+                <span class="sidebar-icon">📊</span>
+                <span class="sidebar-text">Analytics</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <h1 class="page-header">User Management System</h1>
+        </header>
+
+        <main class="container">
+        <h2 class="page-title">Population Management</h2>
+        
+        <div class="controls-panel">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name...">
+                <button id="searchBtn">🔍 Search</button>
+            </div>
+            
+            <div class="filter-controls">
+                <select id="sortBy">
+                    <option value="">Sort by...</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="age-asc">Age (Low to High)</option>
+                    <option value="age-desc">Age (High to Low)</option>
+                    <option value="sitio">Sitio (A-Z)</option>
+                    <option value="block">Block</option>
+                </select>
+                
+                <select id="filterBlock">
+                    <option value="">All Blocks</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="user-list" id="userList"></div>
+    </main>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>User Details</h2>
+            <div id="userDetails"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="population.js"></script>
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const menuToggle = document.getElementById('menuToggle');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('collapsed');
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+
+        sidebarToggle.addEventListener('click', toggleSidebar);
+        menuToggle.addEventListener('click', toggleSidebar);
+    </script>
+</body>
+</html>
